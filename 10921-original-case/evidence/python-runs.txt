@@ -1,0 +1,75 @@
+Windows | Node v22.20.0 | Python 3.11.4 | Edge 159.0.4402.78
+Temporary paths shortened to <TEMP>. Command results, excluding process IDs and local stack paths.
+
+First attempt: python -m http.server 8000 --bind 127.0.0.1
+$ node tests/browser.test.mjs --python
+[exit 1, excerpt]
+Error: Timeout: dashboard
+HTTP GET /reference/src/app.mjs
+200 text/plain SimpleHTTP/0.6 Python/3.11.4
+
+Clean copy with per-process MIME handler:
+$ node scripts/manifest.mjs --check
+[exit 0]
+OK 56 files
+$ python tests/independent_check.py
+[exit 0]
+N1-N4 [200, 4, 2.0, 100, True, True] 50 CSV 288 8
+api-gateway [('2026-12-20T04:15:00Z', 'trigger'), ('2026-12-20T04:45:00Z', 'escalate'), ('2026-12-20T05:15:00Z', 'downgrade'), ('2026-12-20T05:30:00Z', 'recover')]
+billing [('2026-12-20T09:15:00Z', 'trigger'), ('2026-12-20T09:45:00Z', 'escalate'), ('2026-12-20T10:15:00Z', 'recover')]
+notification [('2026-12-20T17:15:00Z', 'trigger'), ('2026-12-20T17:45:00Z', 'recover')]
+N5-N6 day [28514, 187, 0.6558181945710879, 293, True, True]
+independent result {'windows': 4656, 'sha256': '65cfe21c312b62bd077c982a2f4d91ef40d4cdafb5b2181450adb23d09f77664'}
+PASS 15462 checks
+
+$ python scripts/serve.py
+[separate server, stopped after test]
+$ node tests/browser.test.mjs --python
+[exit 0]
+Evidence <TEMP>/tide-entry-SsRdQD
+Edg/159.0.4402.78
+desktop24 {"width":1280,"overflow":0,"cols":[4,2,2],"controls":37,"minSize":44,"text":164,"minFont":14,"textRatio":5.710056792905518,"nonText":223,"edgeRatio":4.72552602141041,"ticks":[7,7],"zero":true}
+desktop 1280 1521
+mobile24 {"width":390,"overflow":0,"cols":[2,1,1],"controls":37,"minSize":44,"text":158,"minFont":14,"textRatio":5.710056792905518,"nonText":223,"edgeRatio":4.72552602141041,"ticks":[4,4],"zero":true}
+mobile 390 4233
+empty 390 2066
+severe 390 2743
+mobile1-expanded {"width":390,"overflow":0,"cols":[2,1,1],"controls":27,"minSize":44,"text":116,"minFont":14,"textRatio":5.710056792905518,"nonText":34,"edgeRatio":4.331878426390147,"ticks":[4,4],"zero":true}
+production 05:00 791/2.91%/263/1
+desktop1 {"width":1280,"overflow":0,"cols":[4,2,2],"controls":22,"minSize":44,"text":97,"minFont":14,"textRatio":5.710056792905518,"nonText":31,"edgeRatio":4.72552602141041,"ticks":[4,4],"zero":true}
+gateway 12-20 04:15 12-20 04:15 UTC▲ 警告 · 触发api-gateway详情
+gateway 12-20 04:45 12-20 04:45 UTC◆ 严重 · 升级api-gateway详情
+gateway 12-20 05:15 12-20 05:15 UTC▲ 警告 · 降级api-gateway详情
+gateway 12-20 05:30 12-20 05:30 UTC✓ 健康 · 恢复api-gateway详情
+desktop1-expanded {"width":1280,"overflow":0,"cols":[4,2,2],"controls":27,"minSize":44,"text":119,"minFont":14,"textRatio":5.710056792905518,"nonText":34,"edgeRatio":4.331878426390147,"ticks":[4,4],"zero":true}
+threshold 1280 1793
+20 filter changes max synchronous render+layout ms 25.399999976158142
+normal phase 62 checks 32 requests [] [] []
+SimpleHTTP Python 200 /reference/ /reference/styles/base.css /reference/styles/layout.css /reference/styles/components.css /reference/src/app.mjs /reference/src/data.mjs /reference/src/state.mjs /reference/src/selectors.mjs /reference/src/alerts.mjs /reference/src/replay.mjs /reference/src/views.mjs /reference/src/constants.mjs /reference/src/metrics.mjs /reference/src/charts.mjs /assets/fixtures/telemetry.json /assets/fixtures/events.json
+PASS 63 Python normal checks, external 0, 404 0
+
+$ node tests/browser.test.mjs
+[exit 0]
+Evidence <TEMP>/tide-entry-YaaciA
+Edg/159.0.4402.78
+desktop24 {"width":1280,"overflow":0,"cols":[4,2,2],"controls":37,"minSize":44,"text":164,"minFont":14,"textRatio":5.710056792905518,"nonText":223,"edgeRatio":4.72552602141041,"ticks":[7,7],"zero":true}
+desktop 1280 1521
+mobile24 {"width":390,"overflow":0,"cols":[2,1,1],"controls":37,"minSize":44,"text":158,"minFont":14,"textRatio":5.710056792905518,"nonText":223,"edgeRatio":4.72552602141041,"ticks":[4,4],"zero":true}
+mobile 390 4233
+empty 390 2066
+severe 390 2743
+mobile1-expanded {"width":390,"overflow":0,"cols":[2,1,1],"controls":27,"minSize":44,"text":116,"minFont":14,"textRatio":5.710056792905518,"nonText":34,"edgeRatio":4.331878426390147,"ticks":[4,4],"zero":true}
+production 05:00 791/2.91%/263/1
+desktop1 {"width":1280,"overflow":0,"cols":[4,2,2],"controls":22,"minSize":44,"text":97,"minFont":14,"textRatio":5.710056792905518,"nonText":31,"edgeRatio":4.72552602141041,"ticks":[4,4],"zero":true}
+gateway 12-20 04:15 12-20 04:15 UTC▲ 警告 · 触发api-gateway详情
+gateway 12-20 04:45 12-20 04:45 UTC◆ 严重 · 升级api-gateway详情
+gateway 12-20 05:15 12-20 05:15 UTC▲ 警告 · 降级api-gateway详情
+gateway 12-20 05:30 12-20 05:30 UTC✓ 健康 · 恢复api-gateway详情
+desktop1-expanded {"width":1280,"overflow":0,"cols":[4,2,2],"controls":27,"minSize":44,"text":119,"minFont":14,"textRatio":5.710056792905518,"nonText":34,"edgeRatio":4.331878426390147,"ticks":[4,4],"zero":true}
+threshold 1280 1793
+20 filter changes max synchronous render+layout ms 19.80000001192093
+normal phase 63 checks 32 requests [] [] []
+fault phase (one intentional HTTP 503) [
+  'Failed to load resource: the server responded with a status of 503 (Service Unavailable)'
+]
+PASS 68 checks, external 0, 404 0

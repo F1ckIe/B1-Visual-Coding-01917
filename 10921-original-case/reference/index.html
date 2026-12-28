@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>潮汐云 · 值班交接台</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="icon" href="data:,">
+  <script type="module" src="src/app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#dashboard">跳至监控数据</a>
+<header class="mast">
+  <div class="wrap mast-row">
+    <h1><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#153e5b"/><path d="M5 17Q11 6 18 15T31 13M5 24Q11 13 18 22T31 20" stroke="#59bffa" stroke-width="3" fill="none"/></svg>潮汐云 <span>值班交接台</span></h1>
+    <strong class="badge">SIM · 模拟数据</strong>
+    <p class="range">数据范围 <span id="dataset-range">—</span> UTC</p>
+  </div>
+</header>
+<main class="wrap" id="dashboard" tabindex="-1">
+  <div class="context">
+    <p>统计窗口 <span id="scope-range">—</span> UTC</p>
+    <p id="loading" role="status">正在加载模拟遥测…</p>
+    <p id="notice" role="status"></p>
+  </div>
+  <div id="load-error" hidden role="alert"><span id="error-message"></span> <button id="retry" type="button" disabled>重试</button></div>
+  <section class="panel controls" aria-label="筛选和回放">
+    <fieldset id="filters" disabled>
+      <legend class="sr">统计范围</legend>
+      <label>环境<select id="environment"><option value="all">全部环境</option><option>production</option><option>staging</option></select></label>
+      <label>服务<select id="service"><option value="all">全部服务</option><option value="api-gateway">API 网关</option><option value="billing">计费服务</option><option value="notification">通知服务</option></select></label>
+      <div class="segments" role="group" aria-label="最近时间窗" id="windows">
+        <button type="button" data-hours="1" aria-pressed="false">1h</button>
+        <button type="button" data-hours="6" aria-pressed="false">6h</button>
+        <button type="button" data-hours="12" aria-pressed="false">12h</button>
+        <button type="button" data-hours="24" aria-pressed="true">24h</button>
+      </div>
+      <button type="button" id="reset-filters">重置筛选</button>
+      <button type="button" id="toggle-thresholds" aria-controls="thresholds" aria-expanded="false">阈值设置</button>
+    </fieldset>
+    <form id="thresholds" hidden novalidate>
+      <fieldset id="threshold-fields" disabled>
+        <legend>告警阈值</legend>
+      <label>错误率警告 · %<input name="errorWarningPct" id="errorWarningPct" inputmode="decimal" required aria-describedby="errorWarningPct-error"><span class="error" id="errorWarningPct-error"></span></label>
+      <label>错误率严重 · %<input name="errorCriticalPct" id="errorCriticalPct" inputmode="decimal" required aria-describedby="errorCriticalPct-error"><span class="error" id="errorCriticalPct-error"></span></label>
+      <label>p95 警告 · ms<input name="p95WarningMs" id="p95WarningMs" inputmode="numeric" required aria-describedby="p95WarningMs-error"><span class="error" id="p95WarningMs-error"></span></label>
+      <label>p95 严重 · ms<input name="p95CriticalMs" id="p95CriticalMs" inputmode="numeric" required aria-describedby="p95CriticalMs-error"><span class="error" id="p95CriticalMs-error"></span></label>
+        <div class="actions"><button type="submit" class="primary">应用</button><button type="button" id="cancel-thresholds">取消</button><button type="button" id="reset-thresholds">恢复默认</button></div>
+      </fieldset>
+    </form>
+    <fieldset id="replay" disabled>
+      <legend class="sr">模拟回放</legend>
+      <button type="button" class="primary" id="play">▶ 播放</button>
+      <button type="button" id="rewind">从起点重播</button>
+      <select id="speed" aria-label="回放速度"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      <input id="seek" type="range" min="0" max="96" value="96" aria-label="回放位置，每步十五分钟">
+      <p>游标 <span id="cursor">—</span> UTC</p>
+    </fieldset>
+  </section>
+  <div id="empty" hidden role="status"><span id="empty-message"></span> <button type="button" disabled id="empty-reset">重置筛选</button></div>
+  <div id="results" aria-busy="true">
+  <dl class="metrics" aria-label="关键指标">
+    <div class="panel metric"><dt><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 16V9M10 16V4M17 16V7"/></svg>总请求</dt><dd id="card-requests">—</dd><dd class="note" id="note-requests">区间合计 · 次</dd></div>
+    <div class="panel metric"><dt><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2L19 18H1ZM10 8V11M10 14V15"/></svg>错误率</dt><dd id="card-errorRatePct">—</dd><dd class="note" id="note-errorRatePct">失败 / 请求</dd></div>
+    <div class="panel metric"><dt><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 16A9 9 0 1 1 18 16M10 13L15 8"/></svg>p95 延迟</dt><dd id="card-p95Ms">—</dd><dd class="note" id="note-p95Ms">含失败请求 · ms</dd></div>
+    <div class="panel metric"><dt><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 15H17L16 12V8A6 6 0 0 0 4 8V12ZM8 18H12"/></svg>活跃告警</dt><dd id="card-activeAlerts">—</dd><dd class="note" id="note-activeAlerts">截至游标 · 实例</dd></div>
+  </dl>
+  <div class="charts">
+    <section class="panel chart" aria-labelledby="volume-title">
+      <h2 id="volume-title">请求与失败</h2>
+      <p class="legend"><span class="blue">▮ 总请求</span>　<span class="red">◆ 其中失败</span> · 次</p>
+      <div class="plot" id="volume-plot" role="img" aria-labelledby="volume-title" aria-describedby="volume-summary"></div>
+      <p id="volume-summary" class="note">等待时间序列</p>
+      <label class="sr" for="volume-bucket">请求与失败，左右键选择时间桶</label>
+      <input type="range" id="volume-bucket" min="0" max="0" value="0" disabled>
+      <p id="volume-reading" class="reading">UTC　—</p>
+    </section>
+    <section class="panel chart" aria-labelledby="latency-title">
+      <h2 id="latency-title">p95 延迟</h2>
+      <p class="legend"><span class="green">━ 含失败样本</span> · ms　按实例判警</p>
+      <div class="plot" id="latency-plot" role="img" aria-labelledby="latency-title" aria-describedby="latency-summary"></div>
+      <p id="latency-summary" class="note">等待时间序列</p>
+      <label class="sr" for="latency-bucket">p95 延迟，左右键选择时间桶</label>
+      <input type="range" id="latency-bucket" min="0" max="0" value="0" disabled>
+      <p id="latency-reading" class="reading">UTC　—</p>
+    </section>
+  </div>
+  <div class="records">
+    <section class="panel" aria-labelledby="services-title">
+      <h2 id="services-title">实例状态</h2>
+      <p class="note">区间指标 · 状态截至游标</p>
+      <div class="key"><span class="green">✓ 健康</span><span class="amber">▲ 警告</span><span class="red">◆ 严重</span><span>○ 无观测</span></div>
+      <ul id="services" aria-label="匹配实例"></ul>
+      <p id="services-empty" hidden>没有匹配的实例</p>
+    </section>
+    <section class="panel" aria-labelledby="events-title">
+      <div class="event-head">
+        <h2 id="events-title">事件时间线</h2>
+        <fieldset disabled id="event-kind" class="segments"><legend class="sr">事件类型</legend>
+          <button type="button" data-kind="all" aria-pressed="true">全部</button>
+          <button type="button" data-kind="alert" aria-pressed="false">告警</button>
+          <button type="button" data-kind="business" aria-pressed="false">业务</button>
+        </fieldset>
+      </div>
+      <p id="timeline-hint" class="note"></p>
+      <ol id="timeline" tabindex="0" aria-describedby="timeline-hint" aria-label="事件，最新优先"></ol>
+      <p id="events-empty" hidden>当前范围无事件</p>
+      <section id="detail" hidden aria-labelledby="detail-title">
+        <div class="event-head"><h3 id="detail-title">事件详情</h3><button type="button" id="close-detail" disabled>关闭详情</button></div>
+        <dl id="detail-fields"></dl>
+      </section>
+    </section>
+  </div>
+  </div>
+</main>
+<footer class="wrap">潮汐云 · 合成遥测　/　每桶 15 分钟　/　p95 按全部请求的最近秩计算</footer>
+</body>
+</html>

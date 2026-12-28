@@ -1,0 +1,43 @@
+.wrap { width:min(100%,1440px); margin-inline:auto; padding-inline:24px }
+.mast-row,.context,.event-head,.actions,.key,h1,dt { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.mast-row { padding-block:18px }
+.range { margin-left:auto }
+.context,.event-head { justify-content:space-between; gap:8px }
+.context { padding-block:14px }
+.metrics,.charts,.records,#filters,#threshold-fields,#replay { display:grid; gap:16px }
+#filters,#replay { align-items:center; gap:12px }
+#filters { grid-template-columns:1fr 1.2fr auto auto auto }
+#filters label { display:flex; align-items:center; gap:10px; white-space:nowrap }
+#filters select { flex:1 }
+#threshold-fields,.metrics { grid-template-columns:repeat(4,minmax(0,1fr)) }
+#threshold-fields .actions { grid-column:1/-1 }
+#replay { grid-template-columns:auto auto auto 1fr auto }
+#results { display:grid; gap:16px; margin-top:16px }
+.charts { grid-template-columns:7fr 5fr }
+.records { grid-template-columns:5fr 7fr }
+.panel,.chart,.records>*,#filters label,.metrics>* { min-width:0; overflow-wrap:anywhere }
+#timeline { max-height:420px; overflow:auto; padding:6px; margin-inline:-6px }
+#services li,#timeline li,#detail { border-top:1px solid var(--line); padding-block:14px }
+footer.wrap { padding-block:24px }
+@media(max-width:1050px){
+  #filters { grid-template-columns:1fr 1fr }
+  #windows { grid-column:1/-1 }
+  .metrics,#threshold-fields { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .charts,.records { grid-template-columns:100% }
+  #timeline { max-height:none; overflow:visible }
+}
+@media(max-width:760px){
+  .wrap { padding-inline:12px }
+  .mast-row,.metrics,.charts,.records,#results,#filters,#threshold-fields,#replay { gap:10px }
+  .range { margin:0; width:100% }
+  #filters label { display:grid; gap:4px; grid-template-columns:minmax(0,1fr) }
+  #filters,.metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #filters select { width:100%; padding-inline:6px }
+  #replay { grid-template-columns:auto auto 1fr }
+  #replay input,#replay p { grid-column:1/-1 }
+  #event-kind { width:100% }
+  .actions { gap:6px }
+}
+@media(max-width:359px){
+  .metrics,#filters,#threshold-fields,#replay { grid-template-columns:100% }
+}

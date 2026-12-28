@@ -1,0 +1,31 @@
+:root {
+  color-scheme:dark;
+  --bg:#0b1220; --surface:#111c2d; --panel:#152437; --line:#314257;
+  --ink:#e7eff8; --muted:#adc0d4; --blue:#59bffa; --red:#ff8791;
+  --green:#43d6a0; --amber:#f6bc54; --control:#7189a2;
+  font: 15px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  background:var(--bg); color:var(--ink); accent-color:var(--blue);
+}
+*,*::before,*::after { box-sizing:border-box }
+body,h1,h2,h3,p,dl,dd,ol,ul,fieldset,legend { margin:0; padding:0 }
+fieldset { border:0; min-width:0 }
+ul,ol { list-style:none }
+h1 { font-size:22px }
+h2 { font-size:18px }
+h3 { font-size:16px }
+button,input,select { color:inherit; font:inherit; min-height:44px; min-width:44px; max-width:100% }
+button,select,input:not([type=range]) {
+  border:1px solid var(--control); padding:8px 12px; background:var(--panel); border-radius:8px;
+}
+button,select,input[type=range] { cursor:pointer }
+button:enabled:hover,select:enabled:hover { border-color:var(--blue); background:#223d57 }
+:disabled { cursor:not-allowed; opacity:1; color:var(--muted) }
+input { width:100%; margin:0 }
+[hidden] { display:none!important }
+:focus-visible { outline:3px solid var(--amber); outline-offset:3px }
+.sr,.skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.skip:focus { position:fixed; z-index:5; top:8px; left:8px; color:var(--ink); background:var(--panel); padding:12px }
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+}

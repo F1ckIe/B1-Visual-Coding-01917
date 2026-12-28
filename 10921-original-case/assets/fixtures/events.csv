@@ -1,0 +1,10 @@
+event_id,timestamp,service_id,environment,kind,title,description
+evt-gateway-release,2026-12-20T04:00:00Z,api-gateway,production,release,网关灰度,"模拟切换第一批路由, 标记为 ""A""。"
+evt-gateway-config,2026-12-20T04:45:00Z,api-gateway,production,config,缩小灰度范围,模拟将试运行流量降至一成。
+evt-gateway-check,2026-12-20T05:00:00Z,api-gateway,production,maintenance,核对路由,复核两组路由的请求分布。
+evt-billing-queue,2026-12-20T09:30:00Z,billing,production,config,计费队列调整,模拟缩短批量等待时间。
+evt-billing-cache,2026-12-20T10:00:00Z,billing,production,dependency,缓存分流,让模拟只读请求使用备用缓存。
+evt-billing-check,2026-12-20T10:15:00Z,billing,production,maintenance,计费恢复检查,抽查新一批模拟账单。
+evt-notification-drill,2026-12-20T17:15:00Z,notification,staging,dependency,通知通道演练,"暂停模拟队列。
+保留待发消息。"
+evt-notification-check,2026-12-20T17:45:00Z,notification,staging,maintenance,恢复检查,模拟通道重新接收通知。

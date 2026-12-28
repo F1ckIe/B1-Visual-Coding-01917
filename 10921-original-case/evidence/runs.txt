@@ -1,0 +1,277 @@
+$ node tests/view_digest.mjs
+[exit 0]
+{"windows":4656,"sha256":"65cfe21c312b62bd077c982a2f4d91ef40d4cdafb5b2181450adb23d09f77664"}
+
+$ node --test tests/fixtures.test.mjs tests/metrics.test.mjs tests/alerts.test.mjs tests/state.test.mjs tests/replay.test.mjs
+[exit 0]
+TAP version 13
+# { cursors: 97, observations: 288, checks: 773, mismatches: 0 }
+# Subtest: U11 inclusive thresholds, exact counts and highest severity
+ok 1 - U11 inclusive thresholds, exact counts and highest severity
+  ---
+  duration_ms: 3.6151
+  type: 'test'
+  ...
+# Subtest: U12 same level emits nothing, each change emits once
+ok 2 - U12 same level emits nothing, each change emits once
+  ---
+  duration_ms: 1.2342
+  type: 'test'
+  ...
+# Subtest: U13 zero requests and absent slots preserve real readings and time
+ok 3 - U13 zero requests and absent slots preserve real readings and time
+  ---
+  duration_ms: 0.7654
+  type: 'test'
+  ...
+# Subtest: U14 initial states, same-time order, service isolation and direct recovery
+ok 4 - U14 initial states, same-time order, service isolation and direct recovery
+  ---
+  duration_ms: 0.626
+  type: 'test'
+  ...
+# Subtest: U15 active before visible interval, no visible transition
+ok 5 - U15 active before visible interval, no visible transition
+  ---
+  duration_ms: 0.2817
+  type: 'test'
+  ...
+# Subtest: U16 atomic validation, strict strings, range and field errors
+ok 6 - U16 atomic validation, strict strings, range and field errors
+  ---
+  duration_ms: 0.9972
+  type: 'test'
+  ...
+# Subtest: U17 threshold change removes prior ID without altering input or snapshots
+ok 7 - U17 threshold change removes prior ID without altering input or snapshots
+  ---
+  duration_ms: 12.4106
+  type: 'test'
+  ...
+# Subtest: Full history, valid cursor, default nine events and stale notification
+ok 8 - Full history, valid cursor, default nine events and stale notification
+  ---
+  duration_ms: 16.2969
+  type: 'test'
+  ...
+# Subtest: Independent full cursor cross-check
+ok 9 - Independent full cursor cross-check
+  ---
+  duration_ms: 226.0566
+  type: 'test'
+  ...
+# telemetry.json A=B=package 181229449633370dba7483ed55921d4165f41791977e016a5ec6dbce3c38e25a
+# telemetry.csv A=B=package c0d531e0e918085c8cb8cd542001506b13bf476a4d57cf75ba9faff8ec7e5077
+# events.json A=B=package e2ece4d9e2bce7a0675457896ffc38ef0296b74ee79b7b61bc9391a7cdc04b34
+# events.csv A=B=package a555448b7e30cd731fb5344a7100a3ab3936b3ebf2cd0afe8f578b59f4de3d4a
+# cases.json A=B=package 840ff4c71f05405b8616f3e8576f6d89e03cfc7a2f582026644a23bde54023e1
+# Subtest: U01 two independent runs and packaged bytes
+ok 10 - U01 two independent runs and packaged bytes
+  ---
+  duration_ms: 299.5377
+  type: 'test'
+  ...
+# Subtest: U01 strict coverage, explicit subsets, zero and immutable output
+ok 11 - U01 strict coverage, explicit subsets, zero and immutable output
+  ---
+  duration_ms: 9.4507
+  type: 'test'
+  ...
+# Subtest: U02 reject invalid data in both modes
+ok 12 - U02 reject invalid data in both modes
+  ---
+  duration_ms: 68.791
+  type: 'test'
+  ...
+# Subtest: U02 fetch success, strict rejection, redacted errors
+ok 13 - U02 fetch success, strict rejection, redacted errors
+  ---
+  duration_ms: 6.6565
+  type: 'test'
+  ...
+# { combinations: 4656, checks: 18624, mismatches: 0, points: 126504 }
+# Subtest: U03 single count and unrounded rate
+ok 14 - U03 single count and unrounded rate
+  ---
+  duration_ms: 2.7125
+  type: 'test'
+  ...
+# Subtest: U04 unequal traffic
+ok 15 - U04 unequal traffic
+  ---
+  duration_ms: 0.263
+  type: 'test'
+  ...
+# Subtest: U05 numeric rank, immutable input, invalid samples
+ok 16 - U05 numeric rank, immutable input, invalid samples
+  ---
+  duration_ms: 0.7096
+  type: 'test'
+  ...
+# Subtest: U06 nearest rank and pooled raw samples
+ok 17 - U06 nearest rank and pooled raw samples
+  ---
+  duration_ms: 0.8893
+  type: 'test'
+  ...
+# Subtest: U07 no rows, zero requests and trend gaps
+ok 18 - U07 no rows, zero requests and trend gaps
+  ---
+  duration_ms: 0.54
+  type: 'test'
+  ...
+# Subtest: U08 all filters and cursors, U10 per-bucket equivalence
+ok 19 - U08 all filters and cursors, U10 per-bucket equivalence
+  ---
+  duration_ms: 3749.2267
+  type: 'test'
+  ...
+# Subtest: U09 UTC endpoints, event fixture and invalid ranges
+ok 20 - U09 UTC endpoints, event fixture and invalid ranges
+  ---
+  duration_ms: 0.973
+  type: 'test'
+  ...
+# Subtest: U10 full day, clipping and combined counts
+ok 21 - U10 full day, clipping and combined counts
+  ---
+  duration_ms: 5.4739
+  type: 'test'
+  ...
+# Subtest: U19 double play, stale callbacks, seek and destroy
+ok 22 - U19 double play, stale callbacks, seek and destroy
+  ---
+  duration_ms: 2.4562
+  type: 'test'
+  ...
+# Subtest: U19 all 96 ticks and automatic pause, restart at zero
+ok 23 - U19 all 96 ticks and automatic pause, restart at zero
+  ---
+  duration_ms: 1.3986
+  type: 'test'
+  ...
+# Subtest: U20 speed changes, invalid commands and timer identity
+ok 24 - U20 speed changes, invalid commands and timer identity
+  ---
+  duration_ms: 0.4985
+  type: 'test'
+  ...
+# Subtest: U17 stable details refresh and single close on invalidation
+ok 25 - U17 stable details refresh and single close on invalidation
+  ---
+  duration_ms: 54.1496
+  type: 'test'
+  ...
+# Subtest: U18 default, UTC interval and all 48 filter combinations at 05:00
+ok 26 - U18 default, UTC interval and all 48 filter combinations at 05:00
+  ---
+  duration_ms: 106.4152
+  type: 'test'
+  ...
+# Subtest: U18 unmatched, start, zero requests, stale and window carry
+ok 27 - U18 unmatched, start, zero requests, stale and window carry
+  ---
+  duration_ms: 14.5962
+  type: 'test'
+  ...
+# Subtest: U18 event kind isolates timeline, reset preserves clock and thresholds
+ok 28 - U18 event kind isolates timeline, reset preserves clock and thresholds
+  ---
+  duration_ms: 4.2651
+  type: 'test'
+  ...
+# Subtest: U18 atomic rejection, frozen state and idempotent subscriptions
+ok 29 - U18 atomic rejection, frozen state and idempotent subscriptions
+  ---
+  duration_ms: 1.1465
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3885.5009
+
+$ node scripts/verify-fixtures.mjs
+[exit 0]
+service,startUTC,requests,errors,p95ms
+api-gateway,04:00,100,3,260
+api-gateway,04:15,100,4,246
+api-gateway,04:30,100,6,261
+api-gateway,04:45,100,7,251
+api-gateway,05:00,100,3,257
+billing,09:00,127,1,592
+billing,09:15,100,1,594
+billing,09:30,111,0,860
+billing,09:45,116,0,863
+notification,17:00,100,8,863
+notification,17:15,0,0,
+seed 1092101917 rows 288 events 8 JSON/CSV equal
+fixture 4/200 = 2 % five p95 50 ms
+whole day requests/errors/p95ms 28514 187 293
+
+$ node tests/independent_metrics_check.mjs
+[exit 0]
+independent oracle {
+  requests: 28514,
+  errors: 187,
+  errorRatePct: 0.6558181945710879,
+  p95Ms: 293,
+  hasRows: true,
+  hasRequests: true
+}
+windows 4656 self-checks 18626 failures 0 ms 103.96
+
+$ node tests/independent_alerts_check.mjs
+[exit 0]
+2026-12-20T04:15:00Z api-gateway trigger healthy -> warning 3 260
+2026-12-20T04:45:00Z api-gateway escalate warning -> critical 6 261
+2026-12-20T05:15:00Z api-gateway downgrade critical -> warning 3 257
+2026-12-20T05:30:00Z api-gateway recover warning -> healthy 0 224
+2026-12-20T09:15:00Z billing trigger healthy -> warning 0.7874015748031497 592
+2026-12-20T09:45:00Z billing escalate warning -> critical 0 860
+2026-12-20T10:15:00Z billing recover critical -> healthy 0 262
+2026-12-20T17:15:00Z notification trigger healthy -> critical 8 863
+2026-12-20T17:45:00Z notification recover critical -> healthy 1.098901098901099 312
+independent 97 cursors, self-checks 498 failures 0, ms 34.42
+
+$ node tests/skeleton.test.mjs
+[exit 0]
+Edge stderr lines 3
+Screenshot <TEMP>/tide-s4a-sgN3NW\loading.png 86084 bytes
+[[{"initial":{"width":1280,"height":844,"overflow":0,"disabled":true,"cards":4,"charts":2,"records":2,"unique":true,"values":["—","—","—","—"]},"expanded":{"overflow":0,"small":[],"labels":true,"fields":4,"detail":true,"minText":14}},{"initial":{"width":390,"height":844,"overflow":0,"disabled":true,"cards":2,"charts":1,"records":1,"unique":true,"values":["—","—","—","—"]},"expanded":{"overflow":0,"small":[],"labels":true,"fields":4,"detail":true,"minText":14}}]]
+
+$ node tests/components.test.mjs
+[exit 0]
+<TEMP>/tide-components-ojV2eH\components.png
+[{"width":1280,"checks":30,"cards":["28,514","0.66%","293","0"],"maxOverflow":0},{"width":390,"checks":30,"cards":["28,514","0.66%","293","0"],"maxOverflow":0}]
+
+$ node tests/browser.test.mjs
+[exit 0]
+Evidence <TEMP>/tide-entry-eFRTBz
+Edg/159.0.4402.78
+desktop24 {"width":1280,"overflow":0,"cols":[4,2,2],"controls":37,"minSize":44,"text":164,"minFont":14,"textRatio":5.710056792905518,"nonText":223,"edgeRatio":4.72552602141041,"ticks":[7,7],"zero":true}
+desktop 1280 1521
+mobile24 {"width":390,"overflow":0,"cols":[2,1,1],"controls":37,"minSize":44,"text":158,"minFont":14,"textRatio":5.710056792905518,"nonText":223,"edgeRatio":4.72552602141041,"ticks":[4,4],"zero":true}
+mobile 390 4233
+empty 390 2066
+severe 390 2743
+mobile1-expanded {"width":390,"overflow":0,"cols":[2,1,1],"controls":27,"minSize":44,"text":116,"minFont":14,"textRatio":5.710056792905518,"nonText":34,"edgeRatio":4.331878426390147,"ticks":[4,4],"zero":true}
+production 05:00 791/2.91%/263/1
+desktop1 {"width":1280,"overflow":0,"cols":[4,2,2],"controls":22,"minSize":44,"text":97,"minFont":14,"textRatio":5.710056792905518,"nonText":31,"edgeRatio":4.72552602141041,"ticks":[4,4],"zero":true}
+gateway 12-20 04:15 12-20 04:15 UTC▲ 警告 · 触发api-gateway详情
+gateway 12-20 04:45 12-20 04:45 UTC◆ 严重 · 升级api-gateway详情
+gateway 12-20 05:15 12-20 05:15 UTC▲ 警告 · 降级api-gateway详情
+gateway 12-20 05:30 12-20 05:30 UTC✓ 健康 · 恢复api-gateway详情
+desktop1-expanded {"width":1280,"overflow":0,"cols":[4,2,2],"controls":27,"minSize":44,"text":119,"minFont":14,"textRatio":5.710056792905518,"nonText":34,"edgeRatio":4.331878426390147,"ticks":[4,4],"zero":true}
+threshold 1280 1793
+20 filter changes max synchronous render+layout ms 19.5
+normal phase 63 checks 32 requests [] [] []
+fault phase (one intentional HTTP 503) [
+  'Failed to load resource: the server responded with a status of 503 (Service Unavailable)'
+]
+PASS 68 checks, external 0, 404 0

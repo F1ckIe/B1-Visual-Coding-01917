@@ -1,0 +1,191 @@
+{
+  "basis": "S1 手算契约，未来 cases.json 输入摘要，未运行。时间均为 2026-12-20 UTC。",
+  "counts": {
+    "single": [
+      [
+        200,
+        4
+      ]
+    ],
+    "weighted": [
+      [
+        10,
+        1
+      ],
+      [
+        190,
+        3
+      ]
+    ],
+    "expected": {
+      "requests": 200,
+      "errors": 4,
+      "errorRatePct": 2,
+      "display": "2.00%"
+    }
+  },
+  "p95": [
+    [
+      [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      50
+    ],
+    [
+      [
+        1000,
+        9,
+        10,
+        100
+      ],
+      1000
+    ],
+    [
+      [
+        42
+      ],
+      42
+    ],
+    [
+      [],
+      null
+    ],
+    [
+      [
+        8,
+        8,
+        8
+      ],
+      8
+    ],
+    [
+      "1..20 inclusive",
+      19
+    ],
+    [
+      "1..21 inclusive",
+      20
+    ],
+    [
+      "19 x 10 + 1 x 1000",
+      10
+    ]
+  ],
+  "empty": {
+    "requests": 0,
+    "errors": 0,
+    "errorRatePct": null,
+    "p95Ms": null,
+    "hasRequests": false,
+    "hasRows": false
+  },
+  "zero": {
+    "requests": 0,
+    "errors": 0,
+    "errorRatePct": null,
+    "p95Ms": null,
+    "hasRequests": false,
+    "hasRows": true
+  },
+  "boundary": {
+    "from": "04:00",
+    "to": "05:00",
+    "events": [
+      "04:00",
+      "05:00"
+    ],
+    "includedEvents": [
+      "05:00"
+    ],
+    "ends": [
+      "04:15",
+      "04:30",
+      "04:45",
+      "05:00"
+    ],
+    "rows": {
+      "all": 12,
+      "production": 8,
+      "production/notification": 0
+    }
+  },
+  "severityPctMs": [
+    [
+      2,
+      100,
+      "warning"
+    ],
+    [
+      5,
+      100,
+      "critical"
+    ],
+    [
+      0,
+      450,
+      "warning"
+    ],
+    [
+      0,
+      700,
+      "critical"
+    ],
+    [
+      1.99,
+      449,
+      "healthy"
+    ]
+  ],
+  "initialCritical": [
+    "unknown",
+    "critical",
+    "trigger"
+  ],
+  "directRecovery": [
+    "critical",
+    "healthy",
+    "recover"
+  ],
+  "defaultTransitions": {
+    "api-gateway": [
+      "04:15 trigger",
+      "04:45 escalate",
+      "05:15 downgrade",
+      "05:30 recover"
+    ],
+    "billing": [
+      "09:15 trigger",
+      "09:45 escalate",
+      "10:15 recover"
+    ],
+    "notification": [
+      "17:15 trigger",
+      "17:45 recover"
+    ]
+  },
+  "activeAll": {
+    "04:00": 0,
+    "04:15": 1,
+    "05:15": 1,
+    "05:30": 0,
+    "09:45": 1,
+    "10:15": 0,
+    "17:30": 1,
+    "17:45": 0
+  },
+  "notification1730": {
+    "status": "critical",
+    "stale": true,
+    "lastObservedAt": "17:15",
+    "transition": null
+  },
+  "windowCarry": {
+    "input": "fixture billing critical from 08:00 through 09:00, trigger 08:00 only, window (08:00,09:00]",
+    "active": 1,
+    "visibleTransitions": 0
+  }
+}
