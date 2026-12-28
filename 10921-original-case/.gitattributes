@@ -1,0 +1,6 @@
+# Reproducible text bytes across Windows and Linux
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
